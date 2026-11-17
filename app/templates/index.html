@@ -4,10 +4,6 @@
 Achados e Perdidos
 {% endblock %}
 
-{% block styles %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
-{% endblock %}
-
 {% block content %}
 
 <section class="apresentacao">
@@ -18,7 +14,7 @@ Achados e Perdidos
         cadastrar objetos encontrados.
     </p>
 
-    <a href="{{ url_for('main.pg_principal') }}">Visualizar objetos encontrados</a>
+    <a href="#">Visualizar objetos encontrados</a>
 
 </section>
 
@@ -31,6 +27,30 @@ Achados e Perdidos
         encontraram objetos e pessoas que os perderam.
     </p>
 
+</section>
+<section class="cadastro">
+    <button type="button" id="btn-adicionar">
+        cadastrar objeto
+    </button>
+
+    <div class="formulario-cadastro" style="display: none;">
+          <h2>Cadastro de Objeto</h2>
+
+          <form action="#" method="POST" enctype="multipart/form-data">
+
+            <label for="nome">Nome do objeto:</label>
+            <input type="text" id="nome" name="nome" required>
+
+            <label for="descricao">Descrição:</label>
+            <textarea id="descricao" name="descricao"></textarea>
+
+            <label for="imagem">Imagem do objeto:</label>
+            <input type="file" id="imagem" name="imagem" accept="image/*" >
+
+            <button type="submit">Cadastrar</button>
+            </form>
+
+    </div>
 </section>
 
 {% endblock %}
