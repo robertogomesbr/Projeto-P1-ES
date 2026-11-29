@@ -8,12 +8,16 @@
 
 {% block content %}
 <div class="detalhes-objeto">
-    <h1>{{ objeto.nome }}</h1>
+    <h1 class="detalhes-nome" id="detalhesNome">{{ objeto.nome }}</h1>
 
-    <img src="{{ url_for('static', filename=objeto.imagem) }}" alt="Foto de {{ objeto.nome }}">
+    <img class="detalhes-img" id="detalhesImg" src="{{ url_for('static', filename=objeto.imagem) }}" alt="Foto de {{ objeto.nome }}">
 
-    <p><strong>Categoria:</strong> {{ objeto.categoria }}</p>
-    <p><strong>Local:</strong> {{ objeto.local }}</p>
-    <p><strong>Data:</strong> {{ objeto.data }}</p>
+    <div class="detalhes-informacoes">
+        <p id="detalhesCategoria"><strong>Categoria:</strong> {{ objeto.categoria }}</p>
+        <p id="detalhesLocal"><strong>Local:</strong> {{ objeto.local }}</p>
+        <p id="detalhesData"><strong>Data:</strong> {{ objeto.data }}</p>
+
+        <a class="btn-voltar" href="{{ url_for('main.pg_principal') }}">Voltar a lista de objetos</a>
+    </div>
 </div>
 {% endblock %}
