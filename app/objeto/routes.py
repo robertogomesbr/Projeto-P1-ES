@@ -21,20 +21,18 @@ objeto = Blueprint('objeto', __name__)
 def cadastrar():
     if request.method == 'POST':
         nome = request.form.get('nome', '')
-        descricao = request.form.get('descricao', '')
         local = request.form.get('local', '')
         categoria = request.form.get('categoria', '')
         data = request.form.get('data', '')
 
         sucesso, resultado = criar_objeto(
             nome,
-            descricao,
             local,
             categoria,
             data,
             session['usuario_email']
         )
-
+        
         if not sucesso:
             return render_template(
                 'cadastrar_objeto.html',
