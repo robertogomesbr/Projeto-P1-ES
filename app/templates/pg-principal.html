@@ -20,26 +20,33 @@ Itens Encontrados - Achados e Perdidos
         </p>
     </div>
 
-    <div class="filtros-objetos">
+       <form class="busca-formulario" method="GET" action="{{ url_for('main.pg_principal') }}">
 
-        <input
-            type="search"
-            name="busca"
-            placeholder="Buscar objeto pelo nome..."
-            aria-label="Buscar objeto pelo nome"
-        >
+        <div class="filtros-objetos">
 
-        <select name="categoria" aria-label="Filtrar por categoria">
-            <option value="">Todas as categorias</option>
-        </select>
+            <input
+                type="search"
+                name="busca"
+                value="{{ texto_busca or '' }}"
+                placeholder="Buscar objeto pelo nome..."
+                aria-label="Buscar objeto pelo nome"
+            >
 
-        <input
-            type="date"
-            name="data"
-            aria-label="Filtrar por data"
-        >
+            <button type="submit" class="busca-botao">Pesquisar</button>
 
-    </div>
+            <select name="categoria" aria-label="Filtrar por categoria">
+                <option value="">Todas as categorias</option>
+            </select>
+
+            <input
+                type="date"
+                name="data"
+                aria-label="Filtrar por data"
+            >
+
+        </div>
+
+    </form>
 
     <ul class="lista-objetos">
 

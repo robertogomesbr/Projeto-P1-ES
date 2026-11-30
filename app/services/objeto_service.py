@@ -1,3 +1,4 @@
+import unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -72,3 +73,30 @@ def criar_objeto(nome, local, categoria, data, cadastrado_por):
     adicionar_linha(ARQUIVO_OBJETOS, COLUNAS_OBJETOS, novo_objeto)
 
     return True, novo_objeto
+
+
+def normalizar_texto_busca(texto):
+    texto = texto.strip().casefold()
+    texto_decomposto = unicodedata.normalize('NFD', texto)
+
+    return ''.join(
+        simbolo for simbolo in texto_decomposto
+        if unicodedata.category(simbolo) != 'Mn'
+    )
+
+
+def filtrar_objetos_por_nome(objetos, texto_busca):
+    texto_normalizado = normalizar_texto_busca(texto_busca)
+
+    if texto_normalizado == '':
+        return objetos
+
+    objetos_encontrados = []
+
+    for objeto_item in objetos:
+        nome_normalizado = normalizar_texto_busca(objeto_item.get('nome', ''))
+
+        if texto_normalizado in nome_normalizado:
+            objetos_encontrados.append(objeto_item)
+
+    return objetos_encontrados
