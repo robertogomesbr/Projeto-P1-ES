@@ -1,0 +1,35 @@
+<li class="card-objeto">
+
+    {% if objeto.imagem %}
+    <img src="{{ url_for('static', filename=objeto.imagem) }}" alt="Imagem de {{ objeto.nome }}" class="imagem-objeto">
+    {% else %}
+    <div class="imagem-objeto imagem-sem-foto">
+        <span>Sem imagem</span>
+    </div>
+    {% endif %}
+
+    <div class="informacoes-objeto">
+
+        <h2>{{ objeto.nome }}</h2>
+
+        <span class="categoria-objeto">
+            {{ objeto.categoria }}
+        </span>
+
+        <div class="detalhes-objeto">
+            <p>
+                <strong>Local:</strong> {{ objeto.local }}
+            </p>
+
+            <p>
+                <strong>Data:</strong> {{ objeto.data }}
+            </p>
+        </div>
+
+    </div>
+
+    <a href="{{ url_for('objeto.detalhes', id=objeto.id) }}" class="btn-detalhes">
+        Ver detalhes
+    </a>
+
+</li>

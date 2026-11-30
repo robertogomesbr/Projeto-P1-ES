@@ -9,8 +9,10 @@
 
 .form-objeto-container h1 {
     margin-top: 0;
+    margin-bottom: 24px;
     font-size: 22px;
     color: #4B0082;
+    text-align: center;
 }
 
 .form-objeto {
@@ -50,9 +52,10 @@
 
 .acoes-form {
     display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-top: 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
 }
 
 .btn-submit,
@@ -94,5 +97,6 @@
     .btn-submit,
     .btn-cancelar {
         text-align: center;
+        width: 100%;
     }
 }

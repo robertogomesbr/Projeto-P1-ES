@@ -1,3 +1,6 @@
+from pathlib import Path
+from uuid import uuid4
+
 from flask import (
     abort,
     Blueprint,
@@ -6,33 +9,89 @@ from flask import (
     url_for,
     request,
     session,
-    flash
+    flash,
+    current_app
 )
 
 from app.usuario.auth import login_obrigatorio
-from app.services.objeto_service import CATEGORIAS, criar_objeto, listar_objeto_id
+from app.services.objeto_service import (
+    CATEGORIAS,
+    criar_objeto,
+    listar_objeto_id,
+    validar_nome,
+    validar_local,
+    validar_categoria,
+    validar_data
+)
 
 
 objeto = Blueprint('objeto', __name__)
 
 
+
 @objeto.route('/objetos/cadastrar', methods=['GET', 'POST'])
 @login_obrigatorio
 def cadastrar():
+
     if request.method == 'POST':
         nome = request.form.get('nome', '')
         local = request.form.get('local', '')
         categoria = request.form.get('categoria', '')
         data = request.form.get('data', '')
 
+        if not validar_nome(nome):
+            erro = 'O nome deve ter entre 3 e 50 caracteres.'
+        elif not validar_local(local):
+            erro = 'O local deve ter entre 3 e 60 caracteres.'
+        elif not validar_categoria(categoria):
+            erro = 'Escolha uma categoria válida.'
+        elif not validar_data(data):
+            erro = 'Informe uma data válida, que não seja no futuro.'
+        else:
+            erro = None
+
+        arquivo = request.files.get('foto')
+        imagem = ''
+
+        if arquivo and arquivo.filename:
+            extensao = Path(arquivo.filename).suffix.lower()
+
+            if extensao not in ['.png', '.jpg', '.jpeg', '.webp']:
+                erro = 'Formato de imagem inválido.'
+
+        if erro:
+            return render_template(
+                'cadastrar_objeto.html',
+                categorias=CATEGORIAS,
+                erro=erro,
+                form=request.form
+            )
+
+        if arquivo and arquivo.filename:
+            nome_arquivo = f'{uuid4().hex}{extensao}'
+
+            pasta_uploads = (
+                Path(current_app.root_path)
+                / 'static'
+                / 'uploads'
+            )
+
+            pasta_uploads.mkdir(parents=True, exist_ok=True)
+
+            caminho_imagem = pasta_uploads / nome_arquivo
+            arquivo.save(caminho_imagem)
+
+            imagem = f'uploads/{nome_arquivo}'
+
         sucesso, resultado = criar_objeto(
             nome,
+            imagem,
             local,
             categoria,
             data,
             session['usuario_email']
         )
-        
+
         if not sucesso:
             return render_template(
                 'cadastrar_objeto.html',
@@ -50,11 +109,15 @@ def cadastrar():
         form=request.form
     )
 
+
 @objeto.route('/detalhes-objeto/<int:id>')
 def detalhes(id):
     objeto = listar_objeto_id(id)
-    
+
     if objeto is None:
         abort(404)
-    
-    return render_template('detalhes_objeto.html', objeto=objeto)
+
+    return render_template(
+        'detalhes_objeto.html',
+        objeto=objeto
+    )
