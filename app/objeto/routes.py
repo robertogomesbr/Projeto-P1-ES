@@ -10,7 +10,7 @@ from flask import (
 )
 
 from app.usuario.auth import login_obrigatorio
-from app.services.objeto_service import CATEGORIAS, criar_objeto
+from app.services.objeto_service import CATEGORIAS, criar_objeto, listar_objeto_id
 
 
 objeto = Blueprint('objeto', __name__)

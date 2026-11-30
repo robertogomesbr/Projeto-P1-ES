@@ -75,3 +75,10 @@ def criar_objeto(nome, descricao, local, categoria, data, cadastrado_por):
     adicionar_linha(ARQUIVO_OBJETOS, COLUNAS_OBJETOS, novo_objeto)
 
     return True, novo_objeto
+
+def listar_objeto_id(id):
+    objetos = listar_objetos()
+    
+    for objeto in objetos:
+        if objeto['id'] == str(id):
+            return objeto
