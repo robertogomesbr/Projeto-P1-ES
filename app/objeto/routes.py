@@ -1,4 +1,5 @@
 from flask import (
+    abort,
     Blueprint,
     render_template,
     redirect,
@@ -9,7 +10,7 @@ from flask import (
 )
 
 from app.usuario.auth import login_obrigatorio
-from app.services.objeto_service import CATEGORIAS, criar_objeto
+from app.services.objeto_service import CATEGORIAS, criar_objeto, listar_objeto_id
 
 
 objeto = Blueprint('objeto', __name__)
@@ -48,3 +49,12 @@ def cadastrar():
         categorias=CATEGORIAS,
         form=request.form
     )
+
+@objeto.route('/detalhes-objeto/<int:id>')
+def detalhes(id):
+    objeto = listar_objeto_id(id)
+    
+    if objeto is None:
+        abort(404)
+    
+    return render_template('detalhes_objeto.html', objeto=objeto)

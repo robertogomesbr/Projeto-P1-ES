@@ -74,6 +74,12 @@ def criar_objeto(nome, local, categoria, data, cadastrado_por):
 
     return True, novo_objeto
 
+def listar_objeto_id(id):
+    objetos = listar_objetos()
+    
+    for objeto in objetos:
+        if objeto['id'] == str(id):
+            return objeto
 
 def normalizar_texto_busca(texto):
     texto = texto.strip().casefold()
