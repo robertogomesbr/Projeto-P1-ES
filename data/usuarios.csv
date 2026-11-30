@@ -1,1 +1,2 @@
 id,nome,email,senha_hash
+1,Beto,beto@gmail.com,scrypt:32768:8:1$QzQrhzO4OXUKPG0H$81fba3d9d36aa9b232cab853adff754c1a938dd6579b28dce9687df78aec2f71faae26608c482cc1b5f9229509e31202a9cb8af4d269f589c4dee58660e56c4f

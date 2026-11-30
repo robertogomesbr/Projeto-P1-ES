@@ -9,15 +9,15 @@ PASTA_PROJETO = Path(__file__).resolve().parents[2]
 ARQUIVO_OBJETOS = str(PASTA_PROJETO / 'data' / 'objetos.csv')
 
 COLUNAS_OBJETOS = [
-    'id', 'nome', 'local',
+    'id', 'nome', 'imagem', 'local',
     'categoria', 'data', 'cadastrado_por'
 ]
 
 
 
 CATEGORIAS = [
-    'Documentos', 'Eletrônicos', 'Roupas e acessórios',
-    'Material escolar', 'Chaves', 'Outros'
+    'documentos', 'eletronicos', 'roupas',
+    'material', 'chaves', 'outros'
 ]
 
 
@@ -51,7 +51,8 @@ def listar_objetos():
     return ler_csv(ARQUIVO_OBJETOS)
 
 
-def criar_objeto(nome, local, categoria, data, cadastrado_por):
+
+def criar_objeto(nome, imagem, local, categoria, data, cadastrado_por):
     if not validar_nome(nome):
         return False, 'O nome deve ter entre 3 e 50 caracteres.'
     elif not validar_local(local):
@@ -64,15 +65,21 @@ def criar_objeto(nome, local, categoria, data, cadastrado_por):
     novo_objeto = {
         'id': gerar_id(ARQUIVO_OBJETOS),
         'nome': nome.strip(),
+        'imagem': imagem,
         'local': local.strip(),
         'categoria': categoria,
         'data': data,
         'cadastrado_por': cadastrado_por
     }
 
-    adicionar_linha(ARQUIVO_OBJETOS, COLUNAS_OBJETOS, novo_objeto)
+    adicionar_linha(
+        ARQUIVO_OBJETOS,
+        COLUNAS_OBJETOS,
+        novo_objeto
+    )
 
     return True, novo_objeto
+
 
 def listar_objeto_id(id):
     objetos = listar_objetos()

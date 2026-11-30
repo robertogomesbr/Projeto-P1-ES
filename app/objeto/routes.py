@@ -1,4 +1,3 @@
-
 from pathlib import Path
 from uuid import uuid4
 
@@ -18,11 +17,16 @@ from app.usuario.auth import login_obrigatorio
 from app.services.objeto_service import (
     CATEGORIAS,
     criar_objeto,
-    listar_objeto_id
+    listar_objeto_id,
+    validar_nome,
+    validar_local,
+    validar_categoria,
+    validar_data
 )
 
 
 objeto = Blueprint('objeto', __name__)
+
 
 
 @objeto.route('/objetos/cadastrar', methods=['GET', 'POST'])
@@ -35,6 +39,17 @@ def cadastrar():
         categoria = request.form.get('categoria', '')
         data = request.form.get('data', '')
 
+        if not validar_nome(nome):
+            erro = 'O nome deve ter entre 3 e 50 caracteres.'
+        elif not validar_local(local):
+            erro = 'O local deve ter entre 3 e 60 caracteres.'
+        elif not validar_categoria(categoria):
+            erro = 'Escolha uma categoria válida.'
+        elif not validar_data(data):
+            erro = 'Informe uma data válida, que não seja no futuro.'
+        else:
+            erro = None
+
         arquivo = request.files.get('foto')
         imagem = ''
 
@@ -42,13 +57,17 @@ def cadastrar():
             extensao = Path(arquivo.filename).suffix.lower()
 
             if extensao not in ['.png', '.jpg', '.jpeg', '.webp']:
-                return render_template(
-                    'cadastrar_objeto.html',
-                    categorias=CATEGORIAS,
-                    erro='Formato de imagem inválido.',
-                    form=request.form
-                )
+                erro = 'Formato de imagem inválido.'
 
+        if erro:
+            return render_template(
+                'cadastrar_objeto.html',
+                categorias=CATEGORIAS,
+                erro=erro,
+                form=request.form
+            )
+
+        if arquivo and arquivo.filename:
             nome_arquivo = f'{uuid4().hex}{extensao}'
 
             pasta_uploads = (

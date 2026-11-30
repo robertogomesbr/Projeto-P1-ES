@@ -3,6 +3,7 @@
 {% block title %}Detalhes do objeto{% endblock %}
 
 {% block styles %}
+{{ super() }}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/detalhes_objeto.css') }}">
 {% endblock %}
 
@@ -10,7 +11,12 @@
 <div class="detalhes-objeto">
     <h1 class="detalhes-nome" id="detalhesNome">{{ objeto.nome }}</h1>
 
-    <img class="detalhes-img" id="detalhesImg" src="{{ url_for('static', filename=objeto.imagem) }}" alt="Foto de {{ objeto.nome }}">
+    {% if objeto.imagem %}
+        <img class="detalhes-img" id="detalhesImg" src="{{ url_for('static', filename=objeto.imagem) }}"
+            alt="Foto de {{ objeto.nome }}">
+    {% else %}
+        <p>Este objeto não possui imagem cadastrada.</p>
+    {% endif %}
 
     <div class="detalhes-informacoes">
         <p id="detalhesCategoria"><strong>Categoria:</strong> {{ objeto.categoria }}</p>

@@ -5,35 +5,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Achados e Perdidos - IFPB{% endblock %}</title>
+    {% block styles %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/modal.css') }}">
-    {% block styles %}{% endblock %}
+    {% endblock %}
 </head>
 
 <body>
     <header>
         <nav>
-            <img src="{{ url_for('static', filename='images/ifpb.png') }}" alt="Logo do IFPB" class="logo">
-            <span class="site-name">Achados e perdidos</span>
-            <a href="{{ url_for('main.index') }}">Início</a>
-            <a href="{{ url_for('main.pg_principal') }}">Itens Encontrados</a>
-            <a href="#">Sobre</a>
-            <label for="modal-cadastro-toggle" class="btn-cadastrar">Cadastrar</label>
-            {% if session.usuario_email %}
+
+            <div class="nav-identidade">
+                <img src="{{ url_for('static', filename='images/ifpb.png') }}" alt="Logo do IFPB" class="logo">
+                <span class="site-name">Achados e perdidos</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="{{ url_for('main.index') }}">Início</a>
+                <a href="{{ url_for('main.pg_principal') }}">Itens Encontrados</a>
+                <a href="#">Sobre</a>
+            </div>
+
+            <div class="nav-acoes">
+
+                {% if session.usuario_email %}
+
+                {% if request.endpoint == 'main.pg_principal' %}
+                <a href="{{ url_for('objeto.cadastrar') }}" class="btn-cadastrar">
+                    Cadastrar objeto
+                </a>
+                {% endif %}
+
                 <span class="usuario-nome">Olá, {{ session.usuario_nome }}</span>
                 <a href="{{ url_for('usuario.logout') }}" class="btn-entrar">Sair</a>
-            {% else %}
+
+                {% else %}
+
+                <label for="modal-cadastro-toggle" class="btn-cadastrar">Cadastrar</label>
                 <label for="modal-login-toggle" class="btn-entrar">Entrar</label>
-            {% endif %}
+
+                {% endif %}
+
+            </div>
+
         </nav>
     </header>
 
     <main>
         {% block content %}{% endblock %}
     </main>
-    
-    <input type="radio" name="modal-toggle" id="modal-fechado"
-       class="modal-toggle" checked>
+
+    <input type="radio" name="modal-toggle" id="modal-fechado" class="modal-toggle" checked>
     {% include 'modal_login.html' %}
     {% include 'modal_cadastro.html' %}
 
