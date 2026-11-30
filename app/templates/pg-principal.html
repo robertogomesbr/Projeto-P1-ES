@@ -40,21 +40,15 @@ Itens Encontrados - Achados e Perdidos
         >
 
     </div>
+<ul class="lista-objetos">
 
-    <ul class="lista-objetos">
-
-        {% for objeto in objetos %}
-            <li>
-                {# aqui vai o include do card_objeto.html dentro de um li. #}
+    {% for objeto in objetos %}
+    {% include "card_objeto.html" %}
+    {% else %}
+        <li class="mensagem-vazia">
+             Nenhum objeto cadastrado até o momento.
             </li>
-        {% else %}
-            <li class="mensagem-vazia">
-                Nenhum objeto cadastrado até o momento.
-            </li>
-        {% endfor %}
-
-    </ul>
-
+            {% endfor %}
+</ul>
 </section>
-
 {% endblock %}
