@@ -1,0 +1,91 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Editar objeto - IFPB{% endblock %}
+
+{% block styles %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/form_editar_objeto.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="form-objeto-container">
+
+    <h1>Editar objeto</h1>
+
+    <form method="POST"
+          action="{{ url_for('objeto.editar', id=objeto.id) }}"
+          enctype="multipart/form-data"
+          class="form-objeto">
+
+        <div class="campo">
+            <label for="nome">Nome do objeto</label>
+            <input type="text"
+                   id="nome"
+                   name="nome"
+                   value="{{ objeto.nome }}"
+                   required>
+        </div>
+
+        <div class="campo">
+            <label for="categoria">Categoria</label>
+
+            <select id="categoria" name="categoria" required>
+
+                {% for categoria in categorias %}
+
+                <option value="{{ categoria }}"
+                    {% if objeto.categoria == categoria %}selected{% endif %}>
+                    {{ categoria|capitalize }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="data">Data em que foi encontrado</label>
+            <input type="date"
+                   id="data"
+                   name="data"
+                   value="{{ objeto.data }}"
+                   required>
+        </div>
+
+        <div class="campo">
+            <label for="local">Local onde foi encontrado</label>
+            <input type="text"
+                   id="local"
+                   name="local"
+                   value="{{ objeto.local }}"
+                   required>
+        </div>
+
+        <div class="campo">
+            <label for="foto">Alterar foto do objeto</label>
+            <input type="file"
+                   id="foto"
+                   name="foto"
+                   accept=".png,.jpg,.jpeg,.webp">
+        </div>
+
+        <div class="acoes-form">
+
+            <a href="{{ url_for('main.pg_principal') }}"
+               class="btn-cancelar">
+                Cancelar
+            </a>
+
+            <button type="submit" class="btn-submit">
+                Salvar alterações
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}
