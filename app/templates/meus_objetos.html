@@ -5,6 +5,7 @@
 {% block styles %}
 {{ super() }}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/meus_objetos.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/modal_confirmacao.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -47,10 +48,9 @@
                     <td data-label="Data">{{ objeto.data }}</td>
                     <td class="acoes-objeto" data-label="Ações">
                         <a class="btn-editar-objeto" href="{{ url_for('objeto.editar', id=objeto.id) }}">Editar</a>
-                        <form method="post" action="{{ url_for('objeto.excluir', id=objeto.id) }}"
-                            onsubmit="return confirm('Tem certeza que deseja excluir este objeto?');">
-                            <button class="btn-excluir-objeto" type="submit">Excluir</button>
-                        </form>
+                        <button class="btn-excluir-objeto" type="button"
+                            data-excluir-url="{{ url_for('objeto.excluir', id=objeto.id) }}"
+                            data-objeto-nome="{{ objeto.nome }}">Excluir</button>
                     </td>
                 </tr>
                 {% endfor %}
@@ -64,4 +64,39 @@
     </div>
     {% endif %}
 </section>
+
+<dialog class="modal-exclusao" id="modal-exclusao" aria-labelledby="modal-exclusao-titulo">
+    <h2 id="modal-exclusao-titulo">Excluir objeto?</h2>
+    <p>Tem certeza de que deseja excluir <strong id="modal-exclusao-nome"></strong>? Esta ação não pode ser desfeita.</p>
+    <div class="acoes-modal-exclusao">
+        <button class="btn-cancelar-exclusao" id="cancelar-exclusao" type="button">Cancelar</button>
+        <form id="form-excluir-objeto" method="post">
+            <button class="btn-confirmar-exclusao" type="submit">Excluir objeto</button>
+        </form>
+    </div>
+</dialog>
+
+<script>
+    const modalExclusao = document.getElementById('modal-exclusao');
+    const formularioExclusao = document.getElementById('form-excluir-objeto');
+    const nomeObjetoExclusao = document.getElementById('modal-exclusao-nome');
+
+    document.querySelectorAll('[data-excluir-url]').forEach((botao) => {
+        botao.addEventListener('click', () => {
+            formularioExclusao.action = botao.dataset.excluirUrl;
+            nomeObjetoExclusao.textContent = botao.dataset.objetoNome;
+            modalExclusao.showModal();
+        });
+    });
+
+    document.getElementById('cancelar-exclusao').addEventListener('click', () => {
+        modalExclusao.close();
+    });
+
+    modalExclusao.addEventListener('click', (evento) => {
+        if (evento.target === modalExclusao) {
+            modalExclusao.close();
+        }
+    });
+</script>
 {% endblock %}
