@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Meus objetos - IFPB{% endblock %}
+
+{% block styles %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/meus_objetos.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="meus-objetos">
+    <div class="cabecalho-meus-objetos">
+        <div>
+            <h1>Meus objetos</h1>
+            <p>Gerencie os objetos que você cadastrou.</p>
+        </div>
+        <a class="btn-novo-objeto" href="{{ url_for('objeto.cadastrar') }}">Cadastrar objeto</a>
+    </div>
+
+    {% if objetos %}
+    <div class="tabela-responsiva">
+        <table class="tabela-objetos">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Categoria</th>
+                    <th>Local</th>
+                    <th>Data</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for objeto in objetos %}
+                <tr>
+                    <td data-label="Nome">
+                        <a href="{{ url_for('objeto.detalhes', id=objeto.id) }}">{{ objeto.nome }}</a>
+                    </td>
+                    <td data-label="Categoria">
+                        {% if objeto.categoria == 'documentos' %}Documentos
+                        {% elif objeto.categoria == 'eletronicos' %}Eletrônicos
+                        {% elif objeto.categoria == 'roupas' %}Roupas e acessórios
+                        {% elif objeto.categoria == 'material' %}Material escolar
+                        {% elif objeto.categoria == 'chaves' %}Chaves
+                        {% else %}Outros{% endif %}
+                    </td>
+                    <td data-label="Local">{{ objeto.local }}</td>
+                    <td data-label="Data">{{ objeto.data }}</td>
+                    <td class="acoes-objeto" data-label="Ações">
+                        <a class="btn-editar-objeto" href="{{ url_for('objeto.editar', id=objeto.id) }}">Editar</a>
+                        <form method="post" action="{{ url_for('objeto.excluir', id=objeto.id) }}"
+                            onsubmit="return confirm('Tem certeza que deseja excluir este objeto?');">
+                            <button class="btn-excluir-objeto" type="submit">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="sem-objetos">
+        <p>Você ainda não cadastrou objetos.</p>
+        <a href="{{ url_for('objeto.cadastrar') }}">Cadastrar meu primeiro objeto</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

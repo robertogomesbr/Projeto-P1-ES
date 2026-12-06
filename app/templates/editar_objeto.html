@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar objeto - IFPB{% endblock %}
+
+{% block styles %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/form_objeto.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="form-objeto-container">
+    <h1>Editar objeto</h1>
+
+    {% if erro %}
+    <p class="erro-form">{{ erro }}</p>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('objeto.editar', id=objeto.id) }}"
+        enctype="multipart/form-data" class="form-objeto">
+        <div class="campo">
+            <label for="nome">Nome do objeto</label>
+            <input type="text" id="nome" name="nome" value="{{ form.get('nome', objeto.nome) }}" required>
+        </div>
+
+        <div class="campo">
+            <label for="categoria">Categoria</label>
+            <select id="categoria" name="categoria" required>
+                <option value="documentos" {% if form.get('categoria', objeto.categoria) == 'documentos' %}selected{% endif %}>Documentos</option>
+                <option value="eletronicos" {% if form.get('categoria', objeto.categoria) == 'eletronicos' %}selected{% endif %}>Eletrônicos</option>
+                <option value="roupas" {% if form.get('categoria', objeto.categoria) == 'roupas' %}selected{% endif %}>Roupas e acessórios</option>
+                <option value="material" {% if form.get('categoria', objeto.categoria) == 'material' %}selected{% endif %}>Material escolar</option>
+                <option value="chaves" {% if form.get('categoria', objeto.categoria) == 'chaves' %}selected{% endif %}>Chaves</option>
+                <option value="outros" {% if form.get('categoria', objeto.categoria) == 'outros' %}selected{% endif %}>Outros</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="data">Data em que foi encontrado</label>
+            <input type="date" id="data" name="data" value="{{ form.get('data', objeto.data) }}" required>
+        </div>
+
+        <div class="campo">
+            <label for="local">Local onde foi encontrado</label>
+            <input type="text" id="local" name="local" value="{{ form.get('local', objeto.local) }}" required>
+        </div>
+
+        {% if objeto.imagem %}
+        <div class="imagem-atual">
+            <p>Imagem atual:</p>
+            <img src="{{ url_for('static', filename=objeto.imagem) }}" alt="Imagem de {{ objeto.nome }}">
+        </div>
+        {% endif %}
+
+        <div class="campo">
+            <label for="foto">Substituir foto (opcional)</label>
+            <input type="file" id="foto" name="foto" accept=".png,.jpg,.jpeg,.webp">
+        </div>
+
+        <div class="acoes-form">
+            <a href="{{ url_for('objeto.meus_objetos') }}" class="btn-cancelar">Cancelar</a>
+            <button type="submit" class="btn-submit">Salvar alterações</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

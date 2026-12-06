@@ -15,6 +15,27 @@
     text-align: center;
 }
 
+.erro-form {
+    margin-bottom: 16px;
+    padding: 10px;
+    border-radius: 6px;
+    background-color: #FCE8E8;
+    color: #A12626;
+}
+
+.imagem-atual {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.imagem-atual img {
+    max-width: 180px;
+    max-height: 180px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
 .form-objeto {
     display: flex;
     flex-direction: column;

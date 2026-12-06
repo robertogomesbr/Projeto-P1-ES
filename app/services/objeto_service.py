@@ -1,8 +1,14 @@
+import csv
 import unicodedata
 from datetime import date
 from pathlib import Path
 
-from app.services.csv_service import ler_csv, adicionar_linha, gerar_id
+from app.services.csv_service import (
+    ler_csv,
+    adicionar_linha,
+    escrever_csv,
+    gerar_id
+)
 
 
 PASTA_PROJETO = Path(__file__).resolve().parents[2]
@@ -48,7 +54,25 @@ def validar_data(data):
 
 
 def listar_objetos():
+    garantir_coluna_cadastrado_por()
     return ler_csv(ARQUIVO_OBJETOS)
+
+
+def garantir_coluna_cadastrado_por():
+    if not Path(ARQUIVO_OBJETOS).exists():
+        return
+
+    with open(ARQUIVO_OBJETOS, 'r', newline='', encoding='utf-8') as arquivo_csv:
+        leitor = csv.DictReader(arquivo_csv)
+        colunas = leitor.fieldnames or []
+        objetos = list(leitor)
+
+    if 'cadastrado_por' in colunas:
+        return
+
+    for objeto in objetos:
+        objeto.setdefault('cadastrado_por', '')
+    escrever_csv(ARQUIVO_OBJETOS, COLUNAS_OBJETOS, objetos)
 
 
 
@@ -61,6 +85,12 @@ def criar_objeto(nome, imagem, local, categoria, data, cadastrado_por):
         return False, 'Escolha uma categoria válida.'
     elif not validar_data(data):
         return False, 'Informe uma data válida, que não seja no futuro.'
+
+    cadastrado_por = (cadastrado_por or '').strip().casefold()
+    if not cadastrado_por:
+        return False, 'Não foi possível identificar o usuário cadastrante.'
+
+    garantir_coluna_cadastrado_por()
 
     novo_objeto = {
         'id': gerar_id(ARQUIVO_OBJETOS),
@@ -87,6 +117,80 @@ def listar_objeto_id(id):
     for objeto in objetos:
         if objeto['id'] == str(id):
             return objeto
+
+
+def listar_objetos_usuario(email):
+    email = (email or '').strip().casefold()
+    if not email:
+        return []
+
+    return [
+        objeto for objeto in listar_objetos()
+        if objeto.get('cadastrado_por', '').strip().casefold() == email
+    ]
+
+
+def listar_objeto_usuario(id, email):
+    email = (email or '').strip().casefold()
+    for objeto in listar_objetos_usuario(email):
+        if objeto['id'] == str(id):
+            return objeto
+
+
+def atualizar_objeto(id, email, nome, imagem, local, categoria, data):
+    if not validar_nome(nome):
+        return False, 'O nome deve ter entre 3 e 50 caracteres.'
+    elif not validar_local(local):
+        return False, 'O local deve ter entre 3 e 60 caracteres.'
+    elif not validar_categoria(categoria):
+        return False, 'Escolha uma categoria válida.'
+    elif not validar_data(data):
+        return False, 'Informe uma data válida, que não seja no futuro.'
+
+    email = (email or '').strip().casefold()
+    if not email:
+        return False, None
+
+    objetos = listar_objetos()
+    for indice, item in enumerate(objetos):
+        if (
+            item['id'] == str(id)
+            and item.get('cadastrado_por', '').strip().casefold() == email
+        ):
+            item.update({
+                'nome': nome.strip(),
+                'imagem': imagem,
+                'local': local.strip(),
+                'categoria': categoria,
+                'data': data
+            })
+            objetos[indice] = item
+            escrever_csv(ARQUIVO_OBJETOS, COLUNAS_OBJETOS, objetos)
+            return True, item
+
+    return False, None
+
+
+def excluir_objeto(id, email):
+    email = (email or '').strip().casefold()
+    if not email:
+        return False
+
+    objetos = listar_objetos()
+    restantes = [
+        objeto for objeto in objetos
+        if not (
+            objeto['id'] == str(id)
+            and objeto.get('cadastrado_por', '').strip().casefold() == email
+        )
+    ]
+
+    if len(restantes) == len(objetos):
+        return False
+
+    escrever_csv(ARQUIVO_OBJETOS, COLUNAS_OBJETOS, restantes)
+    return True
+
 
 def normalizar_texto_busca(texto):
     texto = texto.strip().casefold()
