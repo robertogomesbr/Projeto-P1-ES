@@ -25,7 +25,8 @@ from app.services.objeto_service import (
     validar_nome,
     validar_local,
     validar_categoria,
-    validar_data
+    validar_data,
+    validar_contato
 )
 
 
@@ -42,6 +43,7 @@ def cadastrar():
         local = request.form.get('local', '')
         categoria = request.form.get('categoria', '')
         data = request.form.get('data', '')
+        contato = request.form.get('contato', '')
 
         if not validar_nome(nome):
             erro = 'O nome deve ter entre 3 e 50 caracteres.'
@@ -51,6 +53,8 @@ def cadastrar():
             erro = 'Escolha uma categoria válida.'
         elif not validar_data(data):
             erro = 'Informe uma data válida, que não seja no futuro.'
+        elif not validar_contato(contato):
+            erro = 'Informe um e-mail de contato válido.'
         else:
             erro = None
 
@@ -95,7 +99,8 @@ def cadastrar():
             local,
             categoria,
             data,
-            email_cadastrante
+            email_cadastrante,
+            contato
         )
 
         if not sucesso:
@@ -141,6 +146,7 @@ def editar(id):
         data = request.form.get('data', '')
         arquivo = request.files.get('foto')
         imagem = objeto_atual.get('imagem', '')
+        contato = request.form.get('contato', '')
 
         if not validar_nome(nome):
             erro = 'O nome deve ter entre 3 e 50 caracteres.'
@@ -150,6 +156,8 @@ def editar(id):
             erro = 'Escolha uma categoria válida.'
         elif not validar_data(data):
             erro = 'Informe uma data válida, que não seja no futuro.'
+        elif not validar_contato(contato):
+            erro = 'Informe um e-mail de contato válido.'
         else:
             erro = None
 
@@ -176,7 +184,7 @@ def editar(id):
             imagem = f'uploads/{nome_arquivo}'
 
         sucesso, resultado = atualizar_objeto(
-            id, email, nome, imagem, local, categoria, data
+            id, email, nome, imagem, local, categoria, data, contato
         )
         if not sucesso:
             if resultado is None:

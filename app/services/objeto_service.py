@@ -16,7 +16,7 @@ ARQUIVO_OBJETOS = str(PASTA_PROJETO / 'data' / 'objetos.csv')
 
 COLUNAS_OBJETOS = [
     'id', 'nome', 'imagem', 'local',
-    'categoria', 'data', 'cadastrado_por'
+    'categoria', 'data', 'cadastrado_por', 'contato'
 ]
 
 
@@ -52,6 +52,14 @@ def validar_data(data):
 
     return data_objeto <= date.today()
 
+def validar_contato(contato):
+    contato = contato.strip()
+
+    return (
+        '@' in contato
+        and '.' in contato.split('@')[-1]
+        and ' ' not in contato
+    )
 
 def listar_objetos():
     garantir_coluna_cadastrado_por()
@@ -67,16 +75,17 @@ def garantir_coluna_cadastrado_por():
         colunas = leitor.fieldnames or []
         objetos = list(leitor)
 
-    if 'cadastrado_por' in colunas:
+    if 'cadastrado_por' in colunas and 'contato' in colunas:
         return
 
     for objeto in objetos:
         objeto.setdefault('cadastrado_por', '')
+        objeto.setdefault('contato', '')
     escrever_csv(ARQUIVO_OBJETOS, COLUNAS_OBJETOS, objetos)
 
 
 
-def criar_objeto(nome, imagem, local, categoria, data, cadastrado_por):
+def criar_objeto(nome, imagem, local, categoria, data, cadastrado_por, contato):
     if not validar_nome(nome):
         return False, 'O nome deve ter entre 3 e 50 caracteres.'
     elif not validar_local(local):
@@ -85,6 +94,8 @@ def criar_objeto(nome, imagem, local, categoria, data, cadastrado_por):
         return False, 'Escolha uma categoria válida.'
     elif not validar_data(data):
         return False, 'Informe uma data válida, que não seja no futuro.'
+    elif not validar_contato(contato):
+        return False, 'Informe um e-mail de contato válido.'
 
     cadastrado_por = (cadastrado_por or '').strip().casefold()
     if not cadastrado_por:
@@ -99,7 +110,8 @@ def criar_objeto(nome, imagem, local, categoria, data, cadastrado_por):
         'local': local.strip(),
         'categoria': categoria,
         'data': data,
-        'cadastrado_por': cadastrado_por
+        'cadastrado_por': cadastrado_por,
+        'contato': contato
     }
 
     adicionar_linha(
@@ -137,7 +149,7 @@ def listar_objeto_usuario(id, email):
             return objeto
 
 
-def atualizar_objeto(id, email, nome, imagem, local, categoria, data):
+def atualizar_objeto(id, email, nome, imagem, local, categoria, data, contato):
     if not validar_nome(nome):
         return False, 'O nome deve ter entre 3 e 50 caracteres.'
     elif not validar_local(local):
@@ -146,6 +158,8 @@ def atualizar_objeto(id, email, nome, imagem, local, categoria, data):
         return False, 'Escolha uma categoria válida.'
     elif not validar_data(data):
         return False, 'Informe uma data válida, que não seja no futuro.'
+    elif not validar_contato(contato):
+        return False, 'Informe um e-mail de contato válido.'
 
     email = (email or '').strip().casefold()
     if not email:
@@ -162,7 +176,8 @@ def atualizar_objeto(id, email, nome, imagem, local, categoria, data):
                 'imagem': imagem,
                 'local': local.strip(),
                 'categoria': categoria,
-                'data': data
+                'data': data,
+                'contato': contato
             })
             objetos[indice] = item
             escrever_csv(ARQUIVO_OBJETOS, COLUNAS_OBJETOS, objetos)

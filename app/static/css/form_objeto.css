@@ -110,6 +110,13 @@
     background-color: #E6D5FF;
 }
 
+.form-objeto small {
+    margin-top: -10px;
+    color: #6B6472;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
 @media (max-width: 480px) {
     .acoes-form {
         flex-direction: column-reverse;

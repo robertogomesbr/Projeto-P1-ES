@@ -22,6 +22,10 @@
         <p id="detalhesCategoria"><strong>Categoria:</strong> {{ objeto.categoria }}</p>
         <p id="detalhesLocal"><strong>Local:</strong> {{ objeto.local }}</p>
         <p id="detalhesData"><strong>Data:</strong> {{ objeto.data }}</p>
+        <p id="detalhesContato">
+            <strong>Contato:</strong>
+            <a href="mailto:{{ objeto.contato }}">{{ objeto.contato }}</a>
+        </p>
 
         <a class="btn-voltar" href="{{ url_for('main.pg_principal') }}">Voltar a lista de objetos</a>
     </div>

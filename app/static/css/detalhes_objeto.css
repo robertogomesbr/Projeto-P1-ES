@@ -47,6 +47,15 @@
     color: #4B0082;
 }
 
+.detalhes-informacoes a {
+    color: #6A0DAD;
+    text-decoration: none;
+}
+
+.detalhes-informacoes a:hover {
+    text-decoration: underline;
+}
+
 .btn-voltar {
     display: inline-block;
     align-self: flex-start;
