@@ -96,3 +96,13 @@ def validar_login(email, senha):
             return None, 'Senha incorreta.'
 
     return None, 'E-mail não cadastrado.'
+
+
+def buscar_usuario_id(usuario_id):
+    usuarios = ler_csv(ARQUIVO_USUARIOS)
+
+    for usuario in usuarios:
+        if usuario['id'] == str(usuario_id):
+            return usuario
+
+    return None

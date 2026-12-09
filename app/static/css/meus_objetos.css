@@ -1,0 +1,154 @@
+.meus-objetos {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 24px;
+    background-color: #FFFFFF;
+    border: 1px solid #E6D5FF;
+    border-radius: 10px;
+}
+
+.cabecalho-meus-objetos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.cabecalho-meus-objetos h1 {
+    margin-bottom: 8px;
+    color: #4B0082;
+}
+
+.cabecalho-meus-objetos p,
+.sem-objetos p {
+    color: #51465C;
+}
+
+.btn-novo-objeto,
+.btn-editar-objeto,
+.btn-excluir-objeto {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-novo-objeto,
+.btn-editar-objeto {
+    background-color: #4B0082;
+    color: #FFFFFF;
+}
+
+.btn-novo-objeto:hover,
+.btn-editar-objeto:hover {
+    background-color: #6A0DAD;
+}
+
+.btn-excluir-objeto {
+    background-color: #FCE8E8;
+    color: #A12626;
+}
+
+.btn-excluir-objeto:hover {
+    background-color: #F6D0D0;
+}
+
+.tabela-responsiva {
+    overflow-x: auto;
+}
+
+.tabela-objetos {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabela-objetos th,
+.tabela-objetos td {
+    padding: 12px;
+    border-bottom: 1px solid #E6D5FF;
+}
+
+.tabela-objetos th {
+    background-color: #F3ECFA;
+    color: #4B0082;
+}
+
+.tabela-objetos td a:not(.btn-editar-objeto) {
+    color: #4B0082;
+}
+
+.acoes-objeto {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.acoes-objeto form {
+    margin: 0;
+}
+
+.sem-objetos {
+    padding: 32px 16px;
+    text-align: center;
+}
+
+.sem-objetos a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #4B0082;
+    font-weight: bold;
+}
+
+@media (max-width: 650px) {
+    .meus-objetos {
+        padding: 16px;
+    }
+
+    .cabecalho-meus-objetos {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tabela-objetos thead {
+        display: none;
+    }
+
+    .tabela-objetos,
+    .tabela-objetos tbody,
+    .tabela-objetos tr,
+    .tabela-objetos td {
+        display: block;
+        width: 100%;
+    }
+
+    .tabela-objetos tr {
+        padding: 8px 0;
+        border-bottom: 1px solid #E6D5FF;
+    }
+
+    .tabela-objetos td {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        border: 0;
+        padding: 8px 0;
+        text-align: right;
+    }
+
+    .tabela-objetos td::before {
+        content: attr(data-label);
+        color: #4B0082;
+        font-weight: bold;
+        text-align: left;
+    }
+
+    .tabela-objetos .acoes-objeto {
+        justify-content: flex-end;
+    }
+}

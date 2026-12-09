@@ -4,14 +4,16 @@
 
 {% block styles %}
 {{ super() }}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/editar_objeto.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/form_objeto.css') }}">
 {% endblock %}
 
 {% block content %}
-
 <section class="form-objeto-container">
-
     <h1>Editar objeto</h1>
+
+    {% if erro %}
+    <p class="erro-form">{{ erro }}</p>
+    {% endif %}
 
     <form method="POST"
           action="{{ url_for('objeto.editar', id=objeto.id) }}"
@@ -23,24 +25,19 @@
             <input type="text"
                    id="nome"
                    name="nome"
-                   value="{{ objeto.nome }}"
+                   value="{{ form.get('nome', objeto.nome) }}"
                    required>
         </div>
 
         <div class="campo">
             <label for="categoria">Categoria</label>
-
             <select id="categoria" name="categoria" required>
-
                 {% for categoria in categorias %}
-
                 <option value="{{ categoria }}"
-                    {% if objeto.categoria == categoria %}selected{% endif %}>
+                    {% if form.get('categoria', objeto.categoria) == categoria %}selected{% endif %}>
                     {{ categoria|capitalize }}
                 </option>
-
                 {% endfor %}
-
             </select>
         </div>
 
@@ -49,7 +46,7 @@
             <input type="date"
                    id="data"
                    name="data"
-                   value="{{ objeto.data }}"
+                   value="{{ form.get('data', objeto.data) }}"
                    required>
         </div>
 
@@ -58,12 +55,20 @@
             <input type="text"
                    id="local"
                    name="local"
-                   value="{{ objeto.local }}"
+                   value="{{ form.get('local', objeto.local) }}"
                    required>
         </div>
 
+        {% if objeto.imagem %}
+        <div class="imagem-atual">
+            <p>Imagem atual:</p>
+            <img src="{{ url_for('static', filename=objeto.imagem) }}"
+                 alt="Imagem de {{ objeto.nome }}">
+        </div>
+        {% endif %}
+
         <div class="campo">
-            <label for="foto">Alterar foto do objeto</label>
+            <label for="foto">Substituir foto (opcional)</label>
             <input type="file"
                    id="foto"
                    name="foto"
@@ -71,8 +76,7 @@
         </div>
 
         <div class="acoes-form">
-
-            <a href="{{ url_for('main.pg_principal') }}"
+            <a href="{{ url_for('objeto.meus_objetos') }}"
                class="btn-cancelar">
                 Cancelar
             </a>
@@ -80,11 +84,7 @@
             <button type="submit" class="btn-submit">
                 Salvar alterações
             </button>
-
         </div>
-
     </form>
-
 </section>
-
 {% endblock %}

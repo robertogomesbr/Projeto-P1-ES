@@ -36,6 +36,9 @@
                 </a>
                 {% endif %}
 
+                <a href="{{ url_for('objeto.meus_objetos') }}" class="btn-cadastrar">
+                    Meus objetos
+                </a>
                 <span class="usuario-nome">Olá, {{ session.usuario_nome }}</span>
                 <a href="{{ url_for('usuario.logout') }}" class="btn-entrar">Sair</a>
 
@@ -52,6 +55,11 @@
     </header>
 
     <main>
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensagem in mensagens %}
+        <p class="mensagem-flash {{ categoria }}">{{ mensagem }}</p>
+        {% endfor %}
+        {% endwith %}
         {% block content %}{% endblock %}
     </main>
 

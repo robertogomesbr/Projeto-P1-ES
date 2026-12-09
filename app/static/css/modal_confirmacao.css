@@ -1,0 +1,85 @@
+.modal-exclusao {
+    width: min(440px, calc(100% - 32px));
+    max-width: 440px;
+    margin: auto;
+    padding: 28px;
+    border: 1px solid #E6D5FF;
+    border-radius: 12px;
+    color: #241238;
+    box-shadow: 0 16px 48px rgba(36, 18, 56, 0.24);
+}
+
+.modal-exclusao::backdrop {
+    background-color: rgba(25, 12, 38, 0.62);
+    backdrop-filter: blur(2px);
+}
+
+.modal-exclusao h2 {
+    margin: 0 0 12px;
+    color: #4B0082;
+    font-size: 22px;
+}
+
+.modal-exclusao p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.acoes-modal-exclusao {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.acoes-modal-exclusao form {
+    margin: 0;
+}
+
+.btn-cancelar-exclusao,
+.btn-confirmar-exclusao {
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-cancelar-exclusao {
+    background-color: #F3ECFA;
+    color: #4B0082;
+}
+
+.btn-cancelar-exclusao:hover {
+    background-color: #E6D5FF;
+}
+
+.btn-confirmar-exclusao {
+    background-color: #A12626;
+    color: #FFFFFF;
+}
+
+.btn-confirmar-exclusao:hover {
+    background-color: #811D1D;
+}
+
+.btn-cancelar-exclusao:focus-visible,
+.btn-confirmar-exclusao:focus-visible {
+    outline: 3px solid #A78BFA;
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    .modal-exclusao {
+        padding: 22px;
+    }
+
+    .acoes-modal-exclusao {
+        flex-direction: column-reverse;
+    }
+
+    .acoes-modal-exclusao button {
+        width: 100%;
+    }
+}
