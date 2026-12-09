@@ -11,8 +11,12 @@
 <section class="form-objeto-container">
     <h1>Editar objeto</h1>
 
-    {% if erro %}
-    <p class="erro-form">{{ erro }}</p>
+    {% if erros %}
+    <div class="erro-form">
+        {% for erro in erros %}
+        <p>{{ erro }}</p>
+        {% endfor %}
+    </div>
     {% endif %}
 
     <form method="POST"

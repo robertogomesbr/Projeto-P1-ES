@@ -9,7 +9,7 @@
 
 {% block content %}
 <div class="detalhes-objeto">
-    <h1 class="detalhes-nome" id="detalhesNome">{{ objeto.nome }}</h1>
+    <h1 class="detalhes-nome" id="detalhesNome">{{ objeto.nome|capitalize }}</h1>
 
     {% if objeto.imagem %}
         <img class="detalhes-img" id="detalhesImg" src="{{ url_for('static', filename=objeto.imagem) }}"
@@ -19,7 +19,7 @@
     {% endif %}
 
     <div class="detalhes-informacoes">
-        <p id="detalhesCategoria"><strong>Categoria:</strong> {{ objeto.categoria }}</p>
+        <p id="detalhesCategoria"><strong>Categoria:</strong> {{ objeto.categoria|capitalize }}</p>
         <p id="detalhesLocal"><strong>Local:</strong> {{ objeto.local }}</p>
         <p id="detalhesData"><strong>Data:</strong> {{ objeto.data }}</p>
         <p id="detalhesContato">

@@ -135,8 +135,16 @@ main {
     margin: 0 auto 16px;
     padding: 12px 16px;
     border-radius: 6px;
+}
+
+.mensagem-flash.sucesso {
     background-color: #E8F5E9;
     color: #236331;
+}
+
+.mensagem-flash.erro {
+    background-color: #FCE8E8;
+    color: #A12626;
 }
 
 footer {

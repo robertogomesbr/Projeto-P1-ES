@@ -44,34 +44,36 @@ def cadastrar():
         categoria = request.form.get('categoria', '')
         data = request.form.get('data', '')
         contato = request.form.get('contato', '')
+        
+        erros = []
 
         if not validar_nome(nome):
-            erro = 'O nome deve ter entre 3 e 50 caracteres.'
-        elif not validar_local(local):
-            erro = 'O local deve ter entre 3 e 60 caracteres.'
-        elif not validar_categoria(categoria):
-            erro = 'Escolha uma categoria válida.'
-        elif not validar_data(data):
-            erro = 'Informe uma data válida, que não seja no futuro.'
-        elif not validar_contato(contato):
-            erro = 'Informe um e-mail de contato válido.'
-        else:
-            erro = None
+            erros.append('O nome deve ter entre 3 e 50 caracteres.')
+        if not validar_local(local):
+            erros.append('O local deve ter entre 3 e 60 caracteres.')
+        if not validar_categoria(categoria):
+            erros.append('Escolha uma categoria válida.')
+        if not validar_data(data):
+            erros.append('Informe uma data válida, que não seja no futuro.')
+        if not validar_contato(contato):
+            erros.append('Informe um e-mail de contato válido.')
 
+        
         arquivo = request.files.get('foto')
         imagem = ''
+        extensao = ''
 
         if arquivo and arquivo.filename:
             extensao = Path(arquivo.filename).suffix.lower()
 
             if extensao not in ['.png', '.jpg', '.jpeg', '.webp']:
-                erro = 'Formato de imagem inválido.'
+                erros.append('Formato de imagem inválido.')
 
-        if erro:
+        if erros:
             return render_template(
                 'cadastrar_objeto.html',
                 categorias=CATEGORIAS,
-                erro=erro,
+                erros=erros,
                 form=request.form
             )
 
@@ -107,7 +109,7 @@ def cadastrar():
             return render_template(
                 'cadastrar_objeto.html',
                 categorias=CATEGORIAS,
-                erro=resultado,
+                erros=[resultado],
                 form=request.form
             )
 
@@ -148,31 +150,32 @@ def editar(id):
         imagem = objeto_atual.get('imagem', '')
         contato = request.form.get('contato', '')
 
+        erros = []
+        
         if not validar_nome(nome):
-            erro = 'O nome deve ter entre 3 e 50 caracteres.'
-        elif not validar_local(local):
-            erro = 'O local deve ter entre 3 e 60 caracteres.'
-        elif not validar_categoria(categoria):
-            erro = 'Escolha uma categoria válida.'
-        elif not validar_data(data):
-            erro = 'Informe uma data válida, que não seja no futuro.'
-        elif not validar_contato(contato):
-            erro = 'Informe um e-mail de contato válido.'
-        else:
-            erro = None
+            erros.append('O nome deve ter entre 3 e 50 caracteres.')
+        if not validar_local(local):
+            erros.append('O local deve ter entre 3 e 60 caracteres.')
+        if not validar_categoria(categoria):
+            erros.append('Escolha uma categoria válida.')
+        if not validar_data(data):
+            erros.append('Informe uma data válida, que não seja no futuro.')
+        if not validar_contato(contato):
+            erros.append('Informe um e-mail de contato válido.')
 
         extensao = ''
         if arquivo and arquivo.filename:
             extensao = Path(arquivo.filename).suffix.lower()
-            if extensao not in ['.png', '.jpg', '.jpeg', '.webp']:
-                erro = 'Formato de imagem inválido.'
 
-        if erro:
+            if extensao not in ['.png', '.jpg', '.jpeg', '.webp']:
+                erros.append('Formato de imagem inválido.')
+
+        if erros:
             return render_template(
                 'editar_objeto.html',
                 objeto=objeto_atual,
                 categorias=CATEGORIAS,
-                erro=erro,
+                erros=erros,
                 form=request.form
             )
 
@@ -193,7 +196,7 @@ def editar(id):
                 'editar_objeto.html',
                 objeto=objeto_atual,
                 categorias=CATEGORIAS,
-                erro=resultado,
+                erros=[resultado],
                 form=request.form
             )
 
@@ -212,7 +215,8 @@ def editar(id):
 @login_obrigatorio
 def excluir(id):
     if not excluir_objeto(id, session.get('usuario_email', '')):
-        abort(404)
+        flash('Não foi possível excluir o objeto.', 'erro')
+        return redirect(url_for('objeto.meus_objetos'))
 
     flash('Objeto excluído com sucesso!', 'sucesso')
     return redirect(url_for('objeto.meus_objetos'))

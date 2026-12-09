@@ -56,8 +56,13 @@ def cadastro():
     sucesso, resultado = criar_usuario(nome, email, senha)
 
     if not sucesso:
-        flash(resultado, 'cadastro')
-        return redirect(url_for('main.index'))
+        return render_template(
+            'index.html',
+            abrir_cadastro=True,
+            erros_cadastro=[resultado],
+            nome_digitado=nome,
+            email_digitado=email
+        )
 
     session['usuario_id'] = resultado['id']
     session['usuario_nome'] = resultado['nome']
@@ -86,6 +91,8 @@ def login():
     session['usuario_id'] = dados['id']
     session['usuario_nome'] = dados['nome']
     session['usuario_email'] = dados['email']
+    
+    flash('Login realizado com sucesso!', 'sucesso')
 
     return redirect(url_for('main.index'))
 
@@ -93,4 +100,5 @@ def login():
 @usuario.route('/logout')
 def logout():
     session.clear()
+    flash('Você saiu da sua conta.', 'sucesso')
     return redirect(url_for('main.index'))
