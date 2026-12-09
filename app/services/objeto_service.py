@@ -232,3 +232,21 @@ def filtrar_objetos_por_nome(objetos, texto_busca):
             objetos_encontrados.append(objeto_item)
 
     return objetos_encontrados
+
+
+def filtrar_objetos_por_data(objetos, data_filtro):
+    if data_filtro == '':
+        return objetos
+
+    try:
+        date.fromisoformat(data_filtro)
+    except ValueError:
+        return objetos
+
+    objetos_encontrados = []
+
+    for objeto_item in objetos:
+        if objeto_item.get('data', '') == data_filtro:
+            objetos_encontrados.append(objeto_item)
+
+    return objetos_encontrados
