@@ -52,7 +52,7 @@
     text-decoration: none;
 }
 
-.detalhes-informacoes a:hover {
+#detalhesContato a {
     text-decoration: underline;
 }
 
@@ -74,6 +74,7 @@
 
 .btn-voltar:hover {
     background-color: #D4B8F5;
+    text-decoration: none;
 }
 
 @media (max-width: 600px) {

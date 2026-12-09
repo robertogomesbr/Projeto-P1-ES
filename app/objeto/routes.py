@@ -114,7 +114,7 @@ def cadastrar():
             )
 
         flash('Objeto cadastrado com sucesso!', 'sucesso')
-        return redirect(url_for('objeto.cadastrar'))
+        return redirect(url_for('objeto.detalhes', id=resultado['id']))
 
     return render_template(
         'cadastrar_objeto.html',
