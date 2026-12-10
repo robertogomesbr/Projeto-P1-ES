@@ -1,3 +1,4 @@
+
 import unicodedata
 from datetime import date
 from pathlib import Path
@@ -12,8 +13,6 @@ COLUNAS_OBJETOS = [
     'id', 'nome', 'imagem', 'local',
     'categoria', 'data', 'cadastrado_por'
 ]
-
-
 
 CATEGORIAS = [
     'documentos', 'eletronicos', 'roupas',
@@ -31,14 +30,11 @@ def validar_local(local):
     return 3 <= len(local) <= 60
 
 
-
 def validar_categoria(categoria):
     return categoria in CATEGORIAS
 
 
-
 def validar_data(data):
-    # O campo type="date" envia no formato AAAA-MM-DD
     try:
         data_objeto = date.fromisoformat(data)
     except ValueError:
@@ -49,7 +45,6 @@ def validar_data(data):
 
 def listar_objetos():
     return ler_csv(ARQUIVO_OBJETOS)
-
 
 
 def criar_objeto(nome, imagem, local, categoria, data, cadastrado_por):
@@ -83,10 +78,11 @@ def criar_objeto(nome, imagem, local, categoria, data, cadastrado_por):
 
 def listar_objeto_id(id):
     objetos = listar_objetos()
-    
+
     for objeto in objetos:
         if objeto['id'] == str(id):
             return objeto
+
 
 def normalizar_texto_busca(texto):
     texto = texto.strip().casefold()
@@ -107,7 +103,9 @@ def filtrar_objetos_por_nome(objetos, texto_busca):
     objetos_encontrados = []
 
     for objeto_item in objetos:
-        nome_normalizado = normalizar_texto_busca(objeto_item.get('nome', ''))
+        nome_normalizado = normalizar_texto_busca(
+            objeto_item.get('nome', '')
+        )
 
         if texto_normalizado in nome_normalizado:
             objetos_encontrados.append(objeto_item)
