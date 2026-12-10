@@ -22,12 +22,12 @@
     <form method="post" action="{{ url_for('objeto.cadastrar') }}" enctype="multipart/form-data" class="form-objeto">
         <div class="campo">
             <label for="nome">Nome do objeto</label>
-            <input type="text" id="nome" name="nome" value="{{ form.get('nome', '') }}">
+            <input type="text" id="nome" name="nome" value="{{ form.get('nome', '') }}" minlength="3" maxlength="50" required>
         </div>
 
         <div class="campo">
             <label for="categoria">Categoria</label>
-            <select id="categoria" name="categoria">
+            <select id="categoria" name="categoria" required>
                 <option value="" disabled {% if not form.get('categoria') %}selected{% endif %}>
                     Selecione uma categoria
                 </option>
@@ -46,17 +46,17 @@
 
         <div class="campo">
             <label for="data_encontrado">Data em que foi encontrado</label>
-            <input type="date" id="data_encontrado" name="data" value="{{ form.get('data', '') }}">
+            <input type="date" id="data_encontrado" name="data" value="{{ form.get('data', '') }}" max="{{ data_atual }}" required>
         </div>
 
         <div class="campo">
             <label for="local_encontrado">Local onde foi encontrado</label>
-            <input type="text" id="local_encontrado" name="local" value="{{ form.get('local', '') }}">
+            <input type="text" id="local_encontrado" name="local" value="{{ form.get('local', '') }}" minlength="3" maxlength="60" required>
         </div>
 
         <div class="campo">
             <label for="contato">Contato</label>
-            <input type="email" id="contato" name="contato" value="{{ form.get('contato', '') }}">
+            <input type="email" id="contato" name="contato" value="{{ form.get('contato', '') }}" required>
         </div>
         <small>
             Este e-mail ficará visível publicamente para quem acessar

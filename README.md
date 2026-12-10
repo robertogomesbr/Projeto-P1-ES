@@ -1,5 +1,7 @@
 # Achados e Perdidos
 
+<img src="https://github.com/user-attachments/assets/88140640-dc2a-47b1-a629-cae9aa41530e" width="900" alt="Homepage do Achados e Perdidos">
+
 ## Descrição do projeto
 
 Aplicação web desenvolvida como projeto interdisciplinar do 1º período do curso de Bacharelado em Engenharia de Software do IFPB. O sistema tem como objetivo facilitar a divulgação e a identificação de objetos encontrados, permitindo que usuários cadastrem objetos e que outras pessoas consultem as publicações para identificar possíveis pertences.
