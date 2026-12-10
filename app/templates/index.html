@@ -13,24 +13,53 @@ Achados e Perdidos
 
 <section class="apresentacao">
 
+    <h1>Achou ou perdeu algum objeto?</h1>
+
     <p>
-        Este é o nosso sistema de achados e perdidos,
-        onde você pode encontrar objetos perdidos ou
-        cadastrar objetos encontrados.
+        Nosso sistema facilita a divulgação de objetos encontrados
+        no IFPB, ajudando pessoas a recuperarem seus pertences.
     </p>
 
-    <a href="{{ url_for('main.pg_principal') }}">Visualizar objetos encontrados</a>
+    <a href="{{ url_for('main.pg_principal') }}">
+        Visualizar objetos encontrados
+    </a>
 
 </section>
 
-<section class="como-funciona">
+<section class="como-funciona" id="sobre">
 
-    <h2>Como funciona?</h2>
+    <h2>Sobre o projeto</h2>
 
     <p>
-        Facilitamos a comunicação entre pessoas que
-        encontraram objetos e pessoas que os perderam.
+        O Achados e Perdidos é um sistema desenvolvido para facilitar
+        a comunicação entre pessoas que encontraram objetos e aquelas
+        que estão procurando seus pertences no IFPB.
     </p>
+
+    <div class="etapas">
+
+        <div class="etapa">
+            <h3>1. Encontre</h3>
+            <p>
+                Consulte os objetos encontrados e confira suas informações.
+            </p>
+        </div>
+
+        <div class="etapa">
+            <h3>2. Cadastre</h3>
+            <p>
+                Encontrou algum objeto? Cadastre as informações e uma foto.
+            </p>
+        </div>
+
+        <div class="etapa">
+            <h3>3. Recupere</h3>
+            <p>
+                Utilize as informações de contato para combinar a devolução.
+            </p>
+        </div>
+
+    </div>
 
 </section>
 

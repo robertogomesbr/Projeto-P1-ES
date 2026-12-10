@@ -76,6 +76,40 @@ body {
     color: #6B6472;
 }
 
+
+.etapas {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    max-width: 1000px;
+    margin: 40px auto 0;
+}
+
+.etapa {
+    flex: 1;
+    padding: 28px 20px;
+    background-color: #F8F7FC;
+    border-radius: 12px;
+    border: 1px solid #E6D5FF;
+}
+
+.etapa h3 {
+    color: #4B0082;
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+}
+
+.etapa p {
+    line-height: 1.6;
+    color: #6B6472;
+}
+
+@media (max-width: 600px) {
+    .etapas {
+        flex-direction: column;
+    }
+}
+
 /* TABLET */
 @media (min-width: 768px) {
 

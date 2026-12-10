@@ -23,7 +23,7 @@
             <div class="nav-links">
                 <a href="{{ url_for('main.index') }}">Início</a>
                 <a href="{{ url_for('main.pg_principal') }}">Itens Encontrados</a>
-                <a href="#">Sobre</a>
+                <a href="{{ url_for('main.index') }}#sobre">Sobre</a>
             </div>
 
             <div class="nav-acoes">
@@ -69,7 +69,6 @@
 
     <footer>
         <p>&copy; IFPB. Todos os direitos reservados.</p>
-        <a href="#">Sobre</a>
     </footer>
 </body>
 
