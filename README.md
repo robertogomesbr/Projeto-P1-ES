@@ -19,6 +19,10 @@ Aplicação web desenvolvida como projeto interdisciplinar do 1º período do cu
 
 <img width="726" height="922" alt="Diagrama caso de uso drawio" src="https://github.com/user-attachments/assets/b0ed8b5b-f276-4ce0-899b-315c94f706e2" />
 
+## Arquitetura do projeto
+
+<img width="996" height="788" alt="Modelo arquitetural" src="https://github.com/user-attachments/assets/8e965e0e-5e0f-4328-bbe2-efc09e26d663" />
+
 ## Tecnologias utilizadas
 
 - Python
