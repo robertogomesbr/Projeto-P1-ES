@@ -19,8 +19,6 @@ COLUNAS_OBJETOS = [
     'categoria', 'data', 'cadastrado_por', 'contato'
 ]
 
-
-
 CATEGORIAS = [
     'documentos', 'eletronicos', 'roupas',
     'material', 'chaves', 'outros'
@@ -37,14 +35,11 @@ def validar_local(local):
     return 3 <= len(local) <= 60
 
 
-
 def validar_categoria(categoria):
     return categoria in CATEGORIAS
 
 
-
 def validar_data(data):
-    # O campo type="date" envia no formato AAAA-MM-DD
     try:
         data_objeto = date.fromisoformat(data)
     except ValueError:
@@ -125,7 +120,7 @@ def criar_objeto(nome, imagem, local, categoria, data, cadastrado_por, contato):
 
 def listar_objeto_id(id):
     objetos = listar_objetos()
-    
+
     for objeto in objetos:
         if objeto['id'] == str(id):
             return objeto
@@ -226,13 +221,26 @@ def filtrar_objetos_por_nome(objetos, texto_busca):
     objetos_encontrados = []
 
     for objeto_item in objetos:
-        nome_normalizado = normalizar_texto_busca(objeto_item.get('nome', ''))
+        nome_normalizado = normalizar_texto_busca(
+            objeto_item.get('nome', '')
+        )
 
         if texto_normalizado in nome_normalizado:
             objetos_encontrados.append(objeto_item)
 
     return objetos_encontrados
 
+def filtrar_objetos_por_categoria(objetos, categoria_filtro):
+    if categoria_filtro == '':
+        return objetos
+
+    objetos_encontrados = []
+
+    for objeto_item in objetos:
+        if objeto_item.get('categoria', '') == categoria_filtro:
+            objetos_encontrados.append(objeto_item)
+
+    return objetos_encontrados
 
 def filtrar_objetos_por_data(objetos, data_filtro):
     if data_filtro == '':

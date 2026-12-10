@@ -29,17 +29,20 @@ Itens Encontrados - Achados e Perdidos
             <input type="search" name="busca" value="{{ texto_busca or '' }}" placeholder="Buscar objeto pelo nome..."
                 aria-label="Buscar objeto pelo nome">
 
-            <button type="submit" class="busca-botao">
-                Pesquisar
-            </button>
-
             <select name="categoria" aria-label="Filtrar por categoria">
                 <option value="">Todas as categorias</option>
+
+                {% for categoria in categorias %}
+                <option value="{{ categoria }}" {% if categoria_filtro==categoria %}selected{% endif %}>
+                    {{ categoria.replace('_', ' ').title() }}
+                </option>
+                {% endfor %}
             </select>
 
             <input type="date" name="data" value="{{ data_filtro or '' }}" aria-label="Filtrar por data">
+
             <button type="submit" class="busca-botao">
-                Filtrar por data
+                Pesquisar
             </button>
 
         </div>
