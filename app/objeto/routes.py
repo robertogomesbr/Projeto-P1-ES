@@ -121,3 +121,18 @@ def detalhes(id):
         'detalhes_objeto.html',
         objeto=objeto
     )
+
+@objeto.route('/objetos/editar/<int:id>', methods=['GET', 'POST'])
+@login_obrigatorio
+def editar(id):
+
+    objeto_encontrado = listar_objeto_id(id)
+
+    if objeto_encontrado is None:
+        abort(404)
+
+    return render_template(
+        'editar_objeto.html',
+        objeto=objeto_encontrado,
+        categorias=CATEGORIAS
+    )
