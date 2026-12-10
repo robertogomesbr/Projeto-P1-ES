@@ -27,10 +27,12 @@
         <div class="campo">
             <label for="nome">Nome do objeto</label>
             <input type="text"
-                   id="nome"
-                   name="nome"
-                   value="{{ form.get('nome', objeto.nome) }}"
-                   required>
+                id="nome"
+                name="nome"
+                value="{{ form.get('nome', objeto.nome) }}"
+                minlength="3"
+                maxlength="50"
+                required>
         </div>
 
         <div class="campo">
@@ -48,19 +50,22 @@
         <div class="campo">
             <label for="data">Data em que foi encontrado</label>
             <input type="date"
-                   id="data"
-                   name="data"
-                   value="{{ form.get('data', objeto.data) }}"
-                   required>
+                id="data"
+                name="data"
+                value="{{ form.get('data', objeto.data) }}"
+                max="{{ data_atual }}"
+                required>
         </div>
 
         <div class="campo">
             <label for="local">Local onde foi encontrado</label>
             <input type="text"
-                   id="local"
-                   name="local"
-                   value="{{ form.get('local', objeto.local) }}"
-                   required>
+                id="local"
+                name="local"
+                value="{{ form.get('local', objeto.local) }}"
+                minlength="3"
+                maxlength="60"
+                required>
         </div>
 
         <div class="campo">
