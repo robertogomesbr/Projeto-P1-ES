@@ -12,11 +12,15 @@ def index():
 @main.route('/objetos')
 def pg_principal():
     texto_busca = request.args.get('busca', '')
+    categoria_filtro = request.args.get('categoria', '')
     objetos_filtrados = filtrar_objetos_por_nome(listar_objetos(), texto_busca)
+    objetos_filtrados = filtrar_objetos_por_categoria(objetos_filtrados, categoria_filtro)
 
     return render_template(
         'pg-principal.html',
         objetos=objetos_filtrados,
         texto_busca=texto_busca,
         categorias=CATEGORIAS
+        categoria_filtro=categoria_filtro
     )
+
